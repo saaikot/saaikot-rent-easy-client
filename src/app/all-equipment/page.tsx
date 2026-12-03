@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 
-// 👇 Strict Interface to avoid 'any' error
+// Strict Interface to avoid 'any' error
 interface Equipment {
   _id: string;
   name: string;
