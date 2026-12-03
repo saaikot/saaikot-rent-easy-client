@@ -2,12 +2,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image"; // 👈 Image ইমপোর্ট করা হলো
 import axios from "axios";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-
 
 interface Equipment {
   _id: string;
@@ -21,7 +21,6 @@ interface Equipment {
 }
 
 export default function FeaturedEquipment() {
-  
   const [equipment, setEquipment] = useState<Equipment[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -65,9 +64,13 @@ export default function FeaturedEquipment() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
+              {/* 👇 flex-grow এর জায়গায় grow */}
               <Card className="overflow-hidden hover:shadow-lg transition-shadow h-full flex flex-col">
-                <img src={item.imageURL} alt={item.name} className="w-full h-48 object-cover" />
-                <CardContent className="p-6 flex-grow flex flex-col">
+                <div className="relative h-48 w-full">
+                  {/* 👇 img এর জায়গায় Next.js Image */}
+                  <Image src={item.imageURL} alt={item.name} fill unoptimized className="object-cover" />
+                </div>
+                <CardContent className="p-6 grow flex flex-col">
                   <div className="text-sm text-primary font-semibold mb-2">{item.category}</div>
                   <h3 className="text-xl font-bold mb-2 truncate">{item.name}</h3>
                   <p className="text-slate-600 text-sm mb-4 line-clamp-2">{item.description}</p>

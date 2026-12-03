@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth-client"; 
+import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Menu, X, LogOut, LayoutDashboard } from "lucide-react";
 import { useState } from "react";
@@ -33,7 +33,8 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           
-          <div className="flex-shrink-0 flex items-center">
+          {/* 👇 flex-shrink-0 এর জায়গায় shrink-0 */}
+          <div className="shrink-0 flex items-center">
             <Link href="/" className="text-2xl font-bold text-primary">
               RentEasy
             </Link>
