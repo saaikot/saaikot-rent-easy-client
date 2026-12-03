@@ -1,29 +1,33 @@
 // src/app/layout.tsx
 import type { Metadata } from "next";
-import { Inter, Geist } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
-import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "RentEasy",
-  description: "Equipment Rental Platform",
+  title: "RentEasy - Equipment Rental Platform",
+  description: "Rent and list equipment easily.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={cn("font-sans", geist.variable)}>
-      <body className={inter.className}>
-        {children}
+    <html lang="en">
+      <body className={`${inter.className} flex flex-col min-h-screen bg-slate-50`}>
+        <Navbar />
+        <main className="flex-grow">
+          {children}
+        </main>
+        <Footer />
         <Toaster position="top-center" richColors />
       </body>
     </html>
   );
-  
 }
