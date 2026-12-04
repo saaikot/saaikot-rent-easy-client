@@ -35,6 +35,8 @@ export default function OwnerRentalsPage() {
         });
         setBookings(res.data.bookings || []);
       } catch (error) {
+        
+        console.error(error);
         toast.error("Failed to load rentals");
       } finally {
         setLoading(false);
@@ -54,6 +56,8 @@ export default function OwnerRentalsPage() {
       toast.success(`Booking marked as ${status}`);
       window.location.reload();
     } catch (error) {
+      
+      console.error(error);
       toast.error("Failed to update status");
     }
   };
