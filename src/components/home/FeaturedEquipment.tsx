@@ -6,8 +6,20 @@ import api from "@/lib/api";
 import EquipmentCard from "../equipment/EquipmentCard";
 import Link from "next/link";
 
+// Define the type to avoid 'any' error
+interface Equipment {
+  _id: string;
+  name: string;
+  category: string;
+  rentalPrice: number;
+  rentalType: string;
+  location: string;
+  availableQuantity: number;
+  image: string;
+}
+
 export default function FeaturedEquipment() {
-  const [equipment, setEquipment] = useState([]);
+  const [equipment, setEquipment] = useState<Equipment[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -30,7 +42,7 @@ export default function FeaturedEquipment() {
           <Link href="/equipment" className="btn btn-outline">View All</Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {equipment.map((item: any, index: number) => (
+          {equipment.map((item: Equipment, index: number) => (
             <EquipmentCard key={item._id} item={item} index={index} />
           ))}
         </div>

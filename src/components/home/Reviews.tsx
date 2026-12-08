@@ -17,7 +17,7 @@ export default function Reviews() {
               <div className="flex text-warning mb-2">
                 {[...Array(rev.rating)].map((_, j) => <span key={j}>★</span>)}
               </div>
-              <p className="italic text-base-content/80 mb-4">"{rev.comment}"</p>
+              <p className="italic text-base-content/80 mb-4">&quot;{rev.comment}&quot;</p>
               <h4 className="font-bold text-base-content">- {rev.name}</h4>
             </div>
           ))}

@@ -38,10 +38,10 @@ export default function EquipmentCard({ item, index }: { item: Equipment; index:
             {item.rentalType}
           </div>
         </figure>
-        <div className="card-body flex-grow flex flex-col p-5">
+        <div className="card-body grow flex flex-col p-5">
           <div className="badge badge-outline badge-sm mb-2">{item.category}</div>
           <h2 className="card-title text-lg font-bold line-clamp-1">{item.name}</h2>
-          <p className="text-sm text-base-content/70 flex-grow">
+          <p className="text-sm text-base-content/70 grow">
             {item.availableQuantity > 0 ? "Available for rent" : "Out of stock"}
           </p>
           
