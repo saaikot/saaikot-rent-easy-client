@@ -2,7 +2,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react"; // Imported useCallback
 
 const categories = [
   "Construction Equipment", "Photography Equipment",
@@ -14,28 +14,25 @@ export default function FilterBar() {
   const router = useRouter();
   const searchParams = useSearchParams();
   
-  // Local state for search input (to debounce)
   const [search, setSearch] = useState(searchParams.get("search") || "");
 
-  // Get current filter values from URL
   const category = searchParams.get("category") || "";
   const rentalType = searchParams.get("rentalType") || "";
   const availability = searchParams.get("availability") || "";
   const sort = searchParams.get("sort") || "newest";
 
-  // Function to update URL parameters
-  const updateUrl = (key: string, value: string) => {
+  // Wrapped in useCallback to fix the missing dependency warning
+  const updateUrl = useCallback((key: string, value: string) => {
     const params = new URLSearchParams(searchParams.toString());
     if (value) {
       params.set(key, value);
     } else {
       params.delete(key);
     }
-    params.set("page", "1"); // Reset to page 1 on filter change
+    params.set("page", "1"); 
     router.push(`/equipment?${params.toString()}`);
-  };
+  }, [searchParams, router]);
 
-  // Debounce search input (500ms)
   useEffect(() => {
     if (search === (searchParams.get("search") || "")) return;
 
@@ -43,11 +40,10 @@ export default function FilterBar() {
       updateUrl("search", search);
     }, 500);
     return () => clearTimeout(delay);
-  }, [search, searchParams]);
+  }, [search, searchParams, updateUrl]); // Added updateUrl here
 
   return (
     <div className="bg-base-100 p-4 rounded-xl shadow-sm border border-base-300 grid grid-cols-1 md:grid-cols-5 gap-4">
-      {/* Search */}
       <input
         type="text"
         placeholder="Search by name or location..."
@@ -56,7 +52,6 @@ export default function FilterBar() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {/* Category */}
       <select
         className="select select-bordered w-full"
         value={category}
@@ -68,7 +63,6 @@ export default function FilterBar() {
         ))}
       </select>
 
-      {/* Rental Type */}
       <select
         className="select select-bordered w-full"
         value={rentalType}
@@ -80,7 +74,6 @@ export default function FilterBar() {
         <option value="Monthly">Monthly</option>
       </select>
 
-      {/* Availability */}
       <select
         className="select select-bordered w-full"
         value={availability}
@@ -91,7 +84,6 @@ export default function FilterBar() {
         <option value="unavailable">Unavailable</option>
       </select>
 
-      {/* Sort */}
       <select
         className="select select-bordered w-full"
         value={sort}
